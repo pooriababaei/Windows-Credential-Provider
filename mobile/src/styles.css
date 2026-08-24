@@ -1,0 +1,334 @@
+/**
+ * Mobile-first styling. Dark by default to echo the Windows lock screen the user is
+ * standing in front of, and because a bright white phone screen next to a dark monitor
+ * is unpleasant at the moment of use.
+ */
+
+:root {
+  --bg: #12212b;
+  --surface: #1b3240;
+  --surface-2: #24404f;
+  --text: #eef5f9;
+  --muted: #9db4c2;
+  --accent: #4cc2ff;
+  --accent-ink: #05202e;
+  --danger: #ff6b6b;
+  --ok: #5ad48a;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app {
+  min-height: 100dvh; /* dvh, not vh - vh is wrong under iOS Safari's collapsing toolbar */
+  display: flex;
+  flex-direction: column;
+  /* Keep content clear of the notch and the home indicator. */
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  gap: 1.25rem;
+}
+
+.app__header {
+  text-align: center;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.app__tagline {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.app__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* --- card ------------------------------------------------------------------------ */
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.card__actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.card__actions--secondary {
+  justify-content: space-between;
+  border-top: 1px solid var(--surface-2);
+  padding-top: 0.9rem;
+}
+
+/* --- fields ---------------------------------------------------------------------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field__label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.field__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.field__row .field__input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink instead of overflowing the row */
+}
+
+.field__input {
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--text);
+  padding: 0.75rem;
+  /* 16px minimum, otherwise iOS Safari zooms the page when the field is focused. */
+  font-size: 16px;
+  width: 100%;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* --- buttons --------------------------------------------------------------------- */
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-2);
+  cursor: pointer;
+  /* 44px is the minimum comfortable touch target. */
+  min-height: 44px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--surface-2);
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid transparent;
+}
+
+.btn--small {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.btn--wide {
+  width: 100%;
+}
+
+/* --- alerts ---------------------------------------------------------------------- */
+
+.alert {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.alert--error {
+  background: rgba(255, 107, 107, 0.12);
+  color: var(--danger);
+}
+
+.alert--ok {
+  background: rgba(90, 212, 138, 0.12);
+  color: var(--ok);
+}
+
+/* Windows has not ruled yet - deliberately neutral, so a pending sign-in is never
+   mistaken for a successful one at a glance. */
+.alert--pending {
+  background: rgba(76, 194, 255, 0.12);
+  color: var(--accent);
+}
+
+/* --- scanner --------------------------------------------------------------------- */
+
+.scanner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.scanner__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 420px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+
+.scanner__video {
+  width: 100%;
+  height: 100%;
+  /* cover, so the preview fills the square without letterboxing. The decoder reads the
+     full frame regardless of how it's cropped for display. */
+  object-fit: cover;
+}
+
+/* Aiming guide. Purely visual - decoding uses the whole frame, so a code slightly
+   outside the box still scans. */
+.scanner__reticle {
+  position: absolute;
+  inset: 15%;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35);
+}
+
+.scanner__hint,
+.scanner__caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0;
+}
+
+.scanner__hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.scanner__error {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Scratch canvas for frame extraction - must stay in the layout tree (display:none
+   would stop it rendering) but must never be visible. */
+.scanner__canvas {
+  display: none;
+}
+
+/* --- approval modal -------------------------------------------------------------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 15, 22, 0.75);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.modal__panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  max-width: 26rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.modal__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.modal__body {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.modal__body code {
+  background: var(--surface-2);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+
+.modal__warning {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.modal__actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.modal__actions .btn {
+  flex: 1;
+}

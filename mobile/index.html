@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- viewport-fit=cover so the layout extends under the notch on iPhones.
+         maximum-scale stops iOS zooming the page when the password field is focused. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#12212b" />
+
+    <!-- This page handles Windows passwords over a public tunnel URL. Keep it out of
+         indexes and out of Referer headers. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+
+    <title>QR Unlock</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

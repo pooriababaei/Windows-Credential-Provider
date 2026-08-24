@@ -1,0 +1,19 @@
+{
+  "name": "qr-unlock",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Unlock Windows by scanning a QR code with a mobile web app",
+  "type": "module",
+  "workspaces": [
+    "agent",
+    "mobile"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace mobile",
+    "start": "npm run start --workspace agent",
+    "demo": "npm run start --workspace agent -- --tunnel"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
